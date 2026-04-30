@@ -1,0 +1,22 @@
+/* 기본 배경 및 폰트 설정 */
+body { 
+    color: #513f3a; 
+    background-color: #fdfdfc; 
+    letter-spacing: normal;
+    text-align: left;
+    font-family: 'Gothic A1', sans-serif; 
+}
+
+/* 아코디언 버튼 스타일 */
+.accordion-button {
+    background-color: #f0eee8 !important; 
+    color: #6d4822 !important; 
+    font-weight: bold;
+    font-size: 1.2rem; /* 제목 크기를 살짝 조절했습니다 */
+}
+
+.btn-custom {
+    background-color: #6d4822;
+    color: white;
+    margin-bottom: 20px;
+}

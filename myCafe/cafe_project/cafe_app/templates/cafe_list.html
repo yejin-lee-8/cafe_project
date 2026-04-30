@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>춘천시 동네별 추천 카페</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="container my-5">
+        <div class="display-6 text-center mb-4 fw-bold">☕ 춘천시 추천 카페 목록 ☕</div>
+        <p class="text-secondary text-center mb-4">현재 등록된 카페 리스트입니다.</p>
+        
+        <div class="text-center">
+            <a href="{% url 'cafe_new' %}" class="btn btn-outline-dark mb-4">새 카페 정보 등록하기</a>
+        </div>
+        <hr>
+
+        <div class="accordion" id="cafeAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingList">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseList">
+                        나의 카페 리스트 (DB 데이터)
+                    </button>
+                </h2>
+                <div id="collapseList" class="accordion-collapse collapse show">
+                    <div class="accordion-body p-3">
+                        <ul class="list-unstyled mb-0">
+                            {% for cafe in cafes %}
+                            <li class="card shadow-sm mb-3 p-3 border-0"> 
+                                <div class="d-flex justify-content-between">
+                                    <h5 class="fw-bold">{{ cafe.name }}</h5>
+                                    <a href="{% url 'cafe_detail' cafe.pk %}" class="btn btn-sm btn-link">상세보기</a>
+                                </div>
+                                <div class="small text-muted">🚩 시그니처 메뉴: {{ cafe.signature_menu }}</div>
+                                <div class="mt-2">{{ cafe.description|linebreaks }}</div>
+                                <div class="small text-secondary mt-1">등록일: {{ cafe.created_at|date:"Y-m-d" }}</div>
+                            </li>
+                            {% empty %}
+                            <li class="text-center py-4">아직 등록된 카페가 없습니다. 첫 카페를 등록해보세요!</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-secondary py-3">
+        <p>춘천시의 동네별 분위기 좋은 카페 추천 리스트입니다. (예진's Project)</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
